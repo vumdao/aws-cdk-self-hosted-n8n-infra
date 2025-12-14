@@ -10,6 +10,7 @@ interface N8NElasticacheRedisProps {
 
 export class N8NElasticacheRedis extends Construct {
   redisCacheEndpoint: string;
+  redisCacheSg: SecurityGroup;
   constructor(scope: Construct, id: string, props: N8NElasticacheRedisProps) {
     super(scope, id);
 
@@ -17,7 +18,7 @@ export class N8NElasticacheRedis extends Construct {
 
     const prefix = `${reg.pattern}-sfc-${reg.stage}-self-hosted-n8n-elasticache`;
 
-    const redisSg = new SecurityGroup(this, 'N8NElasticacheRedisSg', {
+    this.redisCacheSg = new SecurityGroup(this, 'N8NElasticacheRedisSg', {
       securityGroupName: `${prefix}-redis-sg`,
       vpc,
       description: 'Security group for N8N Redis cache',
@@ -29,7 +30,7 @@ export class N8NElasticacheRedis extends Construct {
       engine: 'redis',
       engineVersion: '7.1',
       cacheNodeType: 'cache.t4g.micro',
-      vpcSecurityGroupIds: [redisSg.securityGroupId],
+      vpcSecurityGroupIds: [this.redisCacheSg.securityGroupId],
       cacheSubnetGroupName: new CfnSubnetGroup(this, `${prefix}-subnet-group`, {
         description: 'Subnet group for N8N Redis cache',
         subnetIds: vpc.privateSubnets.map((subnet) => subnet.subnetId),

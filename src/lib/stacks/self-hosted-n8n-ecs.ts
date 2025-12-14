@@ -14,7 +14,7 @@ export class SelfHostedN8nEcsStack extends Stack {
 
     const { vpc } = new CoreVpcNetwork(this, 'CoreVpcNetwork', reg);
 
-    const { redisCacheEndpoint } = new N8NElasticacheRedis(this, 'N8NElasticacheRedis', {
+    const { redisCacheEndpoint, redisCacheSg } = new N8NElasticacheRedis(this, 'N8NElasticacheRedis', {
       vpc,
       reg,
     });
@@ -32,6 +32,7 @@ export class SelfHostedN8nEcsStack extends Stack {
       databaseName,
       databaseUser,
       redisCacheEndpoint,
+      redisCacheSg,
     });
 
     Aspects.of(this).add(new AwsSolutionsChecks());

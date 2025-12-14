@@ -13,6 +13,3 @@ export const STAGE = 'stage';
 
 export const DEV_STAGE = 'development';
 export const PROD_STAGE = 'production';
-
-export const HOSTED_ZONE_NAME = process.env.HOSTED_ZONE_NAME || '';
-export const HOSTED_ZONE_ID = process.env.HOSTED_ZONE_ID || '';

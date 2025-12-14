@@ -1,6 +1,6 @@
 import { CpuArchitecture } from 'aws-cdk-lib/aws-ecs';
 import { Duration } from 'aws-cdk-lib/core';
-import { HOSTED_ZONE_NAME } from '../../../../shared';
+import { config } from '../../../../shared/config';
 import { ECS_CAPACITY_TYPE, EcsServiceProps } from '../../utils/utils';
 
 export const N8N_MAIN_SERVICE: EcsServiceProps = {
@@ -8,7 +8,7 @@ export const N8N_MAIN_SERVICE: EcsServiceProps = {
   onlineRegistry: 'n8nio/n8n:2.0.2',
   portMappings: [{ name: 'n8n-main-service', containerPort: 5678 }],
   healthCheck: {
-    command: ['CMD-SHELL', 'curl http://localhost:5678/healthz || exit 1'],
+    command: ['CMD-SHELL', 'wget --spider -q http://localhost:5678/healthz || exit 1'],
     startPeriod: Duration.seconds(60),
   },
   serviceReplicas: 1,
@@ -23,7 +23,7 @@ export const N8N_MAIN_SERVICE: EcsServiceProps = {
   targetGroup: { port: 5678, healthCheckPath: '/healthz' },
   capacityProvider: ECS_CAPACITY_TYPE.FARGATE_SPOT,
   environment: {
-    N8N_HOST: `n8n.${HOSTED_ZONE_NAME}`,
+    N8N_HOST: `n8n.${config.HOSTED_ZONE_NAME}`,
     N8N_LOG_LEVEL: 'debug',
     N8N_PORT: '5678',
     N8N_CONFIG_PROXY_HOPS: '1',
@@ -35,7 +35,7 @@ export const N8N_MAIN_SERVICE: EcsServiceProps = {
     N8N_RELEASE_DATE: '2025-12-14T10:00:00Z',
     EXECUTIONS_MODE: 'queue',
     GENERIC_TIMEZONE: 'Asia/Ho_Chi_Minh',
-    WEBHOOK_URL: `https://n8n.${HOSTED_ZONE_NAME}`,
+    WEBHOOK_URL: `https://n8n.${config.HOSTED_ZONE_NAME}`,
     DB_TYPE: 'postgresdb',
     DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED: 'false',
     N8N_QUEUE_BULLMQ_ENABLED: 'true',

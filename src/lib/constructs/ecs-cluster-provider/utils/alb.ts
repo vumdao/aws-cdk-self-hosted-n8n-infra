@@ -8,7 +8,8 @@ import {
 } from 'aws-cdk-lib/aws-elasticloadbalancingv2';
 import { CnameRecord, HostedZone } from 'aws-cdk-lib/aws-route53';
 import { Construct } from 'constructs';
-import { EnvironmentConfig, HOSTED_ZONE_ID, HOSTED_ZONE_NAME } from '../../../shared';
+import { EnvironmentConfig } from '../../../shared';
+import { config } from '../../../shared/config';
 
 interface AlbProps {
   vpc: IVpc;
@@ -26,12 +27,12 @@ export class CreateApplicationLoadBalancer extends Construct {
     const prefix = `${reg.pattern}-sfc-${reg.stage}-self-hosted-n8n`;
 
     const hostedZone = HostedZone.fromHostedZoneAttributes(this, `${prefix}-public-hosted-zone`, {
-      hostedZoneId: HOSTED_ZONE_ID,
-      zoneName: HOSTED_ZONE_NAME,
+      hostedZoneId: config.HOSTED_ZONE_ID,
+      zoneName: config.HOSTED_ZONE_NAME,
     });
 
     const acm = new Certificate(this, 'acm', {
-      domainName: `*.${HOSTED_ZONE_NAME}`,
+      domainName: `*.${config.HOSTED_ZONE_NAME}`,
       validation: CertificateValidation.fromDns(hostedZone),
     });
 
@@ -66,7 +67,7 @@ export class CreateApplicationLoadBalancer extends Construct {
 
     new CnameRecord(this, `${prefix}-cname`, {
       zone: hostedZone,
-      recordName: `n8n.${HOSTED_ZONE_NAME}`,
+      recordName: `n8n.${config.HOSTED_ZONE_NAME}`,
       domainName: alb.loadBalancerDnsName,
     });
   }

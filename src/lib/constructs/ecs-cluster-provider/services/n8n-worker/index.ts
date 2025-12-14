@@ -5,10 +5,10 @@ import { ECS_CAPACITY_TYPE, EcsServiceProps } from '../../utils/utils';
 export const N8N_WORKER_SERVICE: EcsServiceProps = {
   serviceName: 'n8n-worker-service',
   onlineRegistry: 'n8nio/n8n:2.0.2',
-  portMappings: [{ name: 'n8n-worker-service', containerPort: 5678 }],
+  portMappings: [{ name: 'n8n-worker-service', containerPort: 5679 }],
   serviceReplicas: 1,
   healthCheck: {
-    command: ['CMD-SHELL', 'curl http://localhost:5678/healthz || exit 1'],
+    command: ['CMD-SHELL', 'wget --spider -q http://localhost:5679/healthz || exit 1'],
     startPeriod: Duration.seconds(60),
   },
   scalingCapacity: {

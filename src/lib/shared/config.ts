@@ -1,9 +1,11 @@
+import path from 'path';
 import * as dotenv from 'dotenv';
 
 /**
  * Configure dotenv to read from the .env file
  */
-dotenv.config({ path: '.env' });
+dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+
 /**
  * Returns environment variables
  */
@@ -13,3 +15,5 @@ export const getConfig = () => ({
   HOSTED_ZONE_NAME: process.env.HOSTED_ZONE_NAME || '',
   HOSTED_ZONE_ID: process.env.HOSTED_ZONE_ID || '',
 });
+
+export const config = getConfig();

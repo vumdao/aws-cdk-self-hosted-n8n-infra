@@ -11,8 +11,8 @@ import {
 import { PolicyStatement, Role, ServicePrincipal } from 'aws-cdk-lib/aws-iam';
 import { LogGroup, RetentionDays } from 'aws-cdk-lib/aws-logs';
 import { Construct } from 'constructs';
-import { EnvironmentConfig } from '../../../shared';
 import { ECS_CAPACITY_TYPE, EcsServiceProps } from './utils';
+import { EnvironmentConfig } from '../../../shared';
 
 export class CreateEcsFargateService extends Construct {
   ecsService: FargateService;

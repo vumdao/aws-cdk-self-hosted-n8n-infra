@@ -21,13 +21,15 @@ interface EcsClusterProviderProps {
   databaseName: string;
   databaseUser: string;
   redisCacheEndpoint: string;
+  redisCacheSg: SecurityGroup;
 }
 
 export class CreateEcsClusterProvider extends Construct {
   constructor(scope: Construct, id: string, props: EcsClusterProviderProps) {
     super(scope, id);
 
-    const { vpc, reg, databaseSecret, databaseInstance, databaseName, databaseUser } = props;
+    const { vpc, reg, databaseSecret, databaseInstance, databaseName, databaseUser, redisCacheEndpoint, redisCacheSg } =
+      props;
 
     const prefix = `${reg.pattern}-sfc-${reg.stage}-self-hosted-n8n`;
 
@@ -51,6 +53,8 @@ export class CreateEcsClusterProvider extends Construct {
       allowAllOutbound: false,
     });
     ecsSg.addIngressRule(ecsSg, Port.allTcp(), 'Allow traffic within the security group');
+    databaseInstance.connections.allowFrom(ecsSg, Port.tcp(5432), 'Allow ECS cluster to connect to RDS instance');
+    redisCacheSg.addIngressRule(ecsSg, Port.tcp(6379), 'Allow ECS cluster to connect to Redis cache');
 
     // This role allows Amazon ECS to use other AWS services on your behalf.
     const ecsExecutionRole = new Role(this, `${prefix}EcsExecutionRole`, {
@@ -86,7 +90,7 @@ export class CreateEcsClusterProvider extends Construct {
         namespace: cloudMapNameSpace.namespaceArn,
         environment: {
           ...service.environment,
-          QUEUE_BULL_REDIS_HOST: props.redisCacheEndpoint,
+          QUEUE_BULL_REDIS_HOST: redisCacheEndpoint,
           QUEUE_BULL_REDIS_PORT: '6379',
           DB_POSTGRESDB_HOST: databaseInstance.dbInstanceEndpointAddress,
           DB_POSTGRESDB_PORT: databaseInstance.dbInstanceEndpointPort,

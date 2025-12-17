@@ -1,7 +1,7 @@
 import { Duration } from 'aws-cdk-lib';
 import { IVpc, Port, SecurityGroup } from 'aws-cdk-lib/aws-ec2';
 import { Cluster, Secret } from 'aws-cdk-lib/aws-ecs';
-import { ApplicationProtocol, Protocol } from 'aws-cdk-lib/aws-elasticloadbalancingv2';
+import { Protocol } from 'aws-cdk-lib/aws-elasticloadbalancingv2';
 import { ManagedPolicy, Role, ServicePrincipal } from 'aws-cdk-lib/aws-iam';
 import { DatabaseInstance } from 'aws-cdk-lib/aws-rds';
 import * as secretmanager from 'aws-cdk-lib/aws-secretsmanager';
@@ -10,8 +10,8 @@ import { Construct } from 'constructs';
 import { EnvironmentConfig } from '../../shared';
 import { N8N_MAIN_SERVICE } from './services/n8n-main';
 import { N8N_WORKER_SERVICE } from './services/n8n-worker';
-import { CreateApplicationLoadBalancer } from './utils/alb';
 import { CreateEcsFargateService } from './utils/fargate-service';
+import { CreateNetworkLoadBalancer } from './utils/nlb';
 
 interface EcsClusterProviderProps {
   vpc: IVpc;
@@ -69,8 +69,8 @@ export class CreateEcsClusterProvider extends Construct {
       description: 'Service discovery namespace for N8N services',
     });
 
-    // Create Application Load Balancer
-    const alb = new CreateApplicationLoadBalancer(this, `${prefix}-ecs-alb`, {
+    // Create Network Load Balancer
+    const nlb = new CreateNetworkLoadBalancer(this, `${prefix}-ecs-public-nlb`, {
       vpc,
       reg,
     });
@@ -103,25 +103,24 @@ export class CreateEcsClusterProvider extends Construct {
       });
 
       if (service.targetGroup) {
-        alb.httpsListener.addTargets(`${prefix}-ecs-target-${service.serviceName}-${service.targetGroup.port}`, {
+        nlb.httpsListener.addTargets(`${prefix}-ecs-target-${service.serviceName}-${service.targetGroup.port}`, {
           port: service.targetGroup.port,
-          protocol: ApplicationProtocol.HTTP,
+          protocol: Protocol.TCP,
           targets: [ecsService],
           healthCheck: {
             protocol: Protocol.HTTP,
             path: service.targetGroup.healthCheckPath ? service.targetGroup.healthCheckPath : '/',
             interval: Duration.seconds(10),
-            timeout: Duration.seconds(5),
+            timeout: Duration.seconds(10),
             healthyThresholdCount: 2,
             unhealthyThresholdCount: 2,
-            healthyHttpCodes: '200',
           },
           deregistrationDelay: Duration.seconds(30),
         });
         ecsServiceSg.addIngressRule(
-          alb.albSg,
+          nlb.internalNlbSg,
           Port.tcp(service.targetGroup.port),
-          `Allow traffic from ALB to ${service.serviceName} on port ${service.targetGroup.port}`,
+          `Allow traffic from NLB to ${service.serviceName} on port ${service.targetGroup.port}`,
         );
       }
     });

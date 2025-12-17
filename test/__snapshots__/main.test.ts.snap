@@ -3338,7 +3338,427 @@ exports[`Snapshot 1`] = `
       "Type": "AWS::SecretsManager::Secret",
       "UpdateReplacePolicy": "Delete",
     },
-    "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalb604D901B": {
+    "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbcertificateA71AC4E7": {
+      "Metadata": {
+        "cdk_nag": {
+          "rules_to_suppress": [
+            {
+              "id": "AwsSolutions-VPC7",
+              "reason": "The VPC does not have an associated Flow Log.",
+            },
+            {
+              "id": "AwsSolutions-ECS4",
+              "reason": "The ECS Cluster has CloudWatch Container Insights disabled.",
+            },
+            {
+              "id": "AwsSolutions-IAM4",
+              "reason": "The IAM user, role, or group uses AWS managed policies.",
+            },
+            {
+              "id": "AwsSolutions-IAM5",
+              "reason": "The IAM entity contains wildcard permissions",
+            },
+            {
+              "id": "AwsSolutions-IAM6",
+              "reason": "The IAM entity has inline policies attached.",
+            },
+            {
+              "id": "AwsSolutions-EC23",
+              "reason": "Expose port 443 in ALB",
+            },
+            {
+              "id": "AwsSolutions-ELB2",
+              "reason": "The ELB does not have access logs enabled.",
+            },
+            {
+              "id": "AwsSolutions-AEC5",
+              "reason": "The ElastiCache cluster uses the default endpoint port.",
+            },
+            {
+              "id": "AwsSolutions-AEC6",
+              "reason": "The ElastiCache Redis cluster does not use Redis AUTH for user authentication.",
+            },
+            {
+              "id": "AwsSolutions-SMG4",
+              "reason": "The secret does not have automatic rotation scheduled.",
+            },
+            {
+              "id": "AwsSolutions-RDS4",
+              "reason": "The RDS DB instance does not have deletion protection enabled.",
+            },
+            {
+              "id": "AwsSolutions-RDS10",
+              "reason": "The RDS instance or Aurora DB cluster does not have deletion protection enabled.",
+            },
+            {
+              "id": "AwsSolutions-RDS11",
+              "reason": "The RDS instance or Aurora DB cluster uses the default endpoint port.",
+            },
+            {
+              "id": "AwsSolutions-RDS12",
+              "reason": "The RDS instance or Aurora DB cluster does not use SSL for data in transit.",
+            },
+            {
+              "id": "AwsSolutions-AEC4",
+              "reason": "The ElastiCache Redis cluster is not deployed in a Multi-AZ configuration.",
+            },
+            {
+              "id": "AwsSolutions-S1",
+              "reason": "The S3 Bucket has server access logs disabled.",
+            },
+            {
+              "id": "AwsSolutions-EC29",
+              "reason": "The EC2 instance is not part of an ASG and has Termination Protection disabled.",
+            },
+            {
+              "id": "AwsSolutions-EC28",
+              "reason": "The EC2 instance/AutoScaling launch configuration does not have detailed monitoring enabled.",
+            },
+            {
+              "id": "AwsSolutions-ECS2",
+              "reason": "The ECS Task Definition includes a container definition that directly specifies environment variables.",
+            },
+          ],
+        },
+      },
+      "Properties": {
+        "DomainName": "*.simflexcloud.com",
+        "DomainValidationOptions": [
+          {
+            "DomainName": "*.simflexcloud.com",
+            "HostedZoneId": "Z00277012KVECW7RHISD6",
+          },
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "test/CreateEcsClusterProvider/sin-sfc-d1-self-hosted-n8n-ecs-public-nlb/certificate",
+          },
+        ],
+        "ValidationMethod": "DNS",
+      },
+      "Type": "AWS::CertificateManager::Certificate",
+    },
+    "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8naliasD248BCB0": {
+      "Metadata": {
+        "cdk_nag": {
+          "rules_to_suppress": [
+            {
+              "id": "AwsSolutions-VPC7",
+              "reason": "The VPC does not have an associated Flow Log.",
+            },
+            {
+              "id": "AwsSolutions-ECS4",
+              "reason": "The ECS Cluster has CloudWatch Container Insights disabled.",
+            },
+            {
+              "id": "AwsSolutions-IAM4",
+              "reason": "The IAM user, role, or group uses AWS managed policies.",
+            },
+            {
+              "id": "AwsSolutions-IAM5",
+              "reason": "The IAM entity contains wildcard permissions",
+            },
+            {
+              "id": "AwsSolutions-IAM6",
+              "reason": "The IAM entity has inline policies attached.",
+            },
+            {
+              "id": "AwsSolutions-EC23",
+              "reason": "Expose port 443 in ALB",
+            },
+            {
+              "id": "AwsSolutions-ELB2",
+              "reason": "The ELB does not have access logs enabled.",
+            },
+            {
+              "id": "AwsSolutions-AEC5",
+              "reason": "The ElastiCache cluster uses the default endpoint port.",
+            },
+            {
+              "id": "AwsSolutions-AEC6",
+              "reason": "The ElastiCache Redis cluster does not use Redis AUTH for user authentication.",
+            },
+            {
+              "id": "AwsSolutions-SMG4",
+              "reason": "The secret does not have automatic rotation scheduled.",
+            },
+            {
+              "id": "AwsSolutions-RDS4",
+              "reason": "The RDS DB instance does not have deletion protection enabled.",
+            },
+            {
+              "id": "AwsSolutions-RDS10",
+              "reason": "The RDS instance or Aurora DB cluster does not have deletion protection enabled.",
+            },
+            {
+              "id": "AwsSolutions-RDS11",
+              "reason": "The RDS instance or Aurora DB cluster uses the default endpoint port.",
+            },
+            {
+              "id": "AwsSolutions-RDS12",
+              "reason": "The RDS instance or Aurora DB cluster does not use SSL for data in transit.",
+            },
+            {
+              "id": "AwsSolutions-AEC4",
+              "reason": "The ElastiCache Redis cluster is not deployed in a Multi-AZ configuration.",
+            },
+            {
+              "id": "AwsSolutions-S1",
+              "reason": "The S3 Bucket has server access logs disabled.",
+            },
+            {
+              "id": "AwsSolutions-EC29",
+              "reason": "The EC2 instance is not part of an ASG and has Termination Protection disabled.",
+            },
+            {
+              "id": "AwsSolutions-EC28",
+              "reason": "The EC2 instance/AutoScaling launch configuration does not have detailed monitoring enabled.",
+            },
+            {
+              "id": "AwsSolutions-ECS2",
+              "reason": "The ECS Task Definition includes a container definition that directly specifies environment variables.",
+            },
+          ],
+        },
+      },
+      "Properties": {
+        "AliasTarget": {
+          "DNSName": {
+            "Fn::Join": [
+              "",
+              [
+                "dualstack.",
+                {
+                  "Fn::GetAtt": [
+                    "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nnlb5047CD10",
+                    "DNSName",
+                  ],
+                },
+              ],
+            ],
+          },
+          "HostedZoneId": {
+            "Fn::GetAtt": [
+              "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nnlb5047CD10",
+              "CanonicalHostedZoneID",
+            ],
+          },
+        },
+        "HostedZoneId": "Z00277012KVECW7RHISD6",
+        "Name": "n8n.simflexcloud.com.",
+        "Type": "A",
+      },
+      "Type": "AWS::Route53::RecordSet",
+    },
+    "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nexternalnlbsgE648179D": {
+      "Metadata": {
+        "cdk_nag": {
+          "rules_to_suppress": [
+            {
+              "id": "AwsSolutions-VPC7",
+              "reason": "The VPC does not have an associated Flow Log.",
+            },
+            {
+              "id": "AwsSolutions-ECS4",
+              "reason": "The ECS Cluster has CloudWatch Container Insights disabled.",
+            },
+            {
+              "id": "AwsSolutions-IAM4",
+              "reason": "The IAM user, role, or group uses AWS managed policies.",
+            },
+            {
+              "id": "AwsSolutions-IAM5",
+              "reason": "The IAM entity contains wildcard permissions",
+            },
+            {
+              "id": "AwsSolutions-IAM6",
+              "reason": "The IAM entity has inline policies attached.",
+            },
+            {
+              "id": "AwsSolutions-EC23",
+              "reason": "Expose port 443 in ALB",
+            },
+            {
+              "id": "AwsSolutions-ELB2",
+              "reason": "The ELB does not have access logs enabled.",
+            },
+            {
+              "id": "AwsSolutions-AEC5",
+              "reason": "The ElastiCache cluster uses the default endpoint port.",
+            },
+            {
+              "id": "AwsSolutions-AEC6",
+              "reason": "The ElastiCache Redis cluster does not use Redis AUTH for user authentication.",
+            },
+            {
+              "id": "AwsSolutions-SMG4",
+              "reason": "The secret does not have automatic rotation scheduled.",
+            },
+            {
+              "id": "AwsSolutions-RDS4",
+              "reason": "The RDS DB instance does not have deletion protection enabled.",
+            },
+            {
+              "id": "AwsSolutions-RDS10",
+              "reason": "The RDS instance or Aurora DB cluster does not have deletion protection enabled.",
+            },
+            {
+              "id": "AwsSolutions-RDS11",
+              "reason": "The RDS instance or Aurora DB cluster uses the default endpoint port.",
+            },
+            {
+              "id": "AwsSolutions-RDS12",
+              "reason": "The RDS instance or Aurora DB cluster does not use SSL for data in transit.",
+            },
+            {
+              "id": "AwsSolutions-AEC4",
+              "reason": "The ElastiCache Redis cluster is not deployed in a Multi-AZ configuration.",
+            },
+            {
+              "id": "AwsSolutions-S1",
+              "reason": "The S3 Bucket has server access logs disabled.",
+            },
+            {
+              "id": "AwsSolutions-EC29",
+              "reason": "The EC2 instance is not part of an ASG and has Termination Protection disabled.",
+            },
+            {
+              "id": "AwsSolutions-EC28",
+              "reason": "The EC2 instance/AutoScaling launch configuration does not have detailed monitoring enabled.",
+            },
+            {
+              "id": "AwsSolutions-ECS2",
+              "reason": "The ECS Task Definition includes a container definition that directly specifies environment variables.",
+            },
+          ],
+        },
+      },
+      "Properties": {
+        "GroupDescription": "Security group for external NLB",
+        "GroupName": "sin-sfc-d1-self-hosted-n8n-external-nlb-sg",
+        "SecurityGroupEgress": [
+          {
+            "CidrIp": "0.0.0.0/0",
+            "Description": "Allow all outbound traffic by default",
+            "IpProtocol": "-1",
+          },
+        ],
+        "SecurityGroupIngress": [
+          {
+            "CidrIp": "0.0.0.0/0",
+            "Description": "Allow inbound HTTPS traffic from anywhere",
+            "FromPort": 443,
+            "IpProtocol": "tcp",
+            "ToPort": 443,
+          },
+        ],
+        "VpcId": {
+          "Ref": "CoreVpcNetworksinsfcd1selfhostedn8ncorevpcB2022AA8",
+        },
+      },
+      "Type": "AWS::EC2::SecurityGroup",
+    },
+    "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8ninternalnlbsg2647AB63": {
+      "Metadata": {
+        "cdk_nag": {
+          "rules_to_suppress": [
+            {
+              "id": "AwsSolutions-VPC7",
+              "reason": "The VPC does not have an associated Flow Log.",
+            },
+            {
+              "id": "AwsSolutions-ECS4",
+              "reason": "The ECS Cluster has CloudWatch Container Insights disabled.",
+            },
+            {
+              "id": "AwsSolutions-IAM4",
+              "reason": "The IAM user, role, or group uses AWS managed policies.",
+            },
+            {
+              "id": "AwsSolutions-IAM5",
+              "reason": "The IAM entity contains wildcard permissions",
+            },
+            {
+              "id": "AwsSolutions-IAM6",
+              "reason": "The IAM entity has inline policies attached.",
+            },
+            {
+              "id": "AwsSolutions-EC23",
+              "reason": "Expose port 443 in ALB",
+            },
+            {
+              "id": "AwsSolutions-ELB2",
+              "reason": "The ELB does not have access logs enabled.",
+            },
+            {
+              "id": "AwsSolutions-AEC5",
+              "reason": "The ElastiCache cluster uses the default endpoint port.",
+            },
+            {
+              "id": "AwsSolutions-AEC6",
+              "reason": "The ElastiCache Redis cluster does not use Redis AUTH for user authentication.",
+            },
+            {
+              "id": "AwsSolutions-SMG4",
+              "reason": "The secret does not have automatic rotation scheduled.",
+            },
+            {
+              "id": "AwsSolutions-RDS4",
+              "reason": "The RDS DB instance does not have deletion protection enabled.",
+            },
+            {
+              "id": "AwsSolutions-RDS10",
+              "reason": "The RDS instance or Aurora DB cluster does not have deletion protection enabled.",
+            },
+            {
+              "id": "AwsSolutions-RDS11",
+              "reason": "The RDS instance or Aurora DB cluster uses the default endpoint port.",
+            },
+            {
+              "id": "AwsSolutions-RDS12",
+              "reason": "The RDS instance or Aurora DB cluster does not use SSL for data in transit.",
+            },
+            {
+              "id": "AwsSolutions-AEC4",
+              "reason": "The ElastiCache Redis cluster is not deployed in a Multi-AZ configuration.",
+            },
+            {
+              "id": "AwsSolutions-S1",
+              "reason": "The S3 Bucket has server access logs disabled.",
+            },
+            {
+              "id": "AwsSolutions-EC29",
+              "reason": "The EC2 instance is not part of an ASG and has Termination Protection disabled.",
+            },
+            {
+              "id": "AwsSolutions-EC28",
+              "reason": "The EC2 instance/AutoScaling launch configuration does not have detailed monitoring enabled.",
+            },
+            {
+              "id": "AwsSolutions-ECS2",
+              "reason": "The ECS Task Definition includes a container definition that directly specifies environment variables.",
+            },
+          ],
+        },
+      },
+      "Properties": {
+        "GroupDescription": "Security group for internal NLB",
+        "GroupName": "sin-sfc-d1-self-hosted-n8n-internal-nlb-sg",
+        "SecurityGroupEgress": [
+          {
+            "CidrIp": "0.0.0.0/0",
+            "Description": "Allow all outbound traffic by default",
+            "IpProtocol": "-1",
+          },
+        ],
+        "VpcId": {
+          "Ref": "CoreVpcNetworksinsfcd1selfhostedn8ncorevpcB2022AA8",
+        },
+      },
+      "Type": "AWS::EC2::SecurityGroup",
+    },
+    "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nnlb5047CD10": {
       "DependsOn": [
         "CoreVpcNetworksinsfcd1selfhostedn8ncorevpcpublicsubnetsSubnet1DefaultRoute41B1CE90",
         "CoreVpcNetworksinsfcd1selfhostedn8ncorevpcpublicsubnetsSubnet1RouteTableAssociationA2EAA7F2",
@@ -3434,12 +3854,18 @@ exports[`Snapshot 1`] = `
             "Value": "false",
           },
         ],
-        "Name": "sin-sfc-d1-self-hosted-n8n",
+        "Name": "sin-sfc-d1-self-hosted-n8n-pub",
         "Scheme": "internet-facing",
         "SecurityGroups": [
           {
             "Fn::GetAtt": [
-              "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbalbsg59FE2D28",
+              "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8ninternalnlbsg2647AB63",
+              "GroupId",
+            ],
+          },
+          {
+            "Fn::GetAtt": [
+              "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nexternalnlbsgE648179D",
               "GroupId",
             ],
           },
@@ -3452,329 +3878,11 @@ exports[`Snapshot 1`] = `
             "Ref": "CoreVpcNetworksinsfcd1selfhostedn8ncorevpcpublicsubnetsSubnet2Subnet387930BE",
           },
         ],
-        "Type": "application",
+        "Type": "network",
       },
       "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
     },
-    "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbRedirect80To4436D2DABA3": {
-      "Metadata": {
-        "cdk_nag": {
-          "rules_to_suppress": [
-            {
-              "id": "AwsSolutions-VPC7",
-              "reason": "The VPC does not have an associated Flow Log.",
-            },
-            {
-              "id": "AwsSolutions-ECS4",
-              "reason": "The ECS Cluster has CloudWatch Container Insights disabled.",
-            },
-            {
-              "id": "AwsSolutions-IAM4",
-              "reason": "The IAM user, role, or group uses AWS managed policies.",
-            },
-            {
-              "id": "AwsSolutions-IAM5",
-              "reason": "The IAM entity contains wildcard permissions",
-            },
-            {
-              "id": "AwsSolutions-IAM6",
-              "reason": "The IAM entity has inline policies attached.",
-            },
-            {
-              "id": "AwsSolutions-EC23",
-              "reason": "Expose port 443 in ALB",
-            },
-            {
-              "id": "AwsSolutions-ELB2",
-              "reason": "The ELB does not have access logs enabled.",
-            },
-            {
-              "id": "AwsSolutions-AEC5",
-              "reason": "The ElastiCache cluster uses the default endpoint port.",
-            },
-            {
-              "id": "AwsSolutions-AEC6",
-              "reason": "The ElastiCache Redis cluster does not use Redis AUTH for user authentication.",
-            },
-            {
-              "id": "AwsSolutions-SMG4",
-              "reason": "The secret does not have automatic rotation scheduled.",
-            },
-            {
-              "id": "AwsSolutions-RDS4",
-              "reason": "The RDS DB instance does not have deletion protection enabled.",
-            },
-            {
-              "id": "AwsSolutions-RDS10",
-              "reason": "The RDS instance or Aurora DB cluster does not have deletion protection enabled.",
-            },
-            {
-              "id": "AwsSolutions-RDS11",
-              "reason": "The RDS instance or Aurora DB cluster uses the default endpoint port.",
-            },
-            {
-              "id": "AwsSolutions-RDS12",
-              "reason": "The RDS instance or Aurora DB cluster does not use SSL for data in transit.",
-            },
-            {
-              "id": "AwsSolutions-AEC4",
-              "reason": "The ElastiCache Redis cluster is not deployed in a Multi-AZ configuration.",
-            },
-            {
-              "id": "AwsSolutions-S1",
-              "reason": "The S3 Bucket has server access logs disabled.",
-            },
-            {
-              "id": "AwsSolutions-EC29",
-              "reason": "The EC2 instance is not part of an ASG and has Termination Protection disabled.",
-            },
-            {
-              "id": "AwsSolutions-EC28",
-              "reason": "The EC2 instance/AutoScaling launch configuration does not have detailed monitoring enabled.",
-            },
-            {
-              "id": "AwsSolutions-ECS2",
-              "reason": "The ECS Task Definition includes a container definition that directly specifies environment variables.",
-            },
-          ],
-        },
-      },
-      "Properties": {
-        "DefaultActions": [
-          {
-            "RedirectConfig": {
-              "Port": "443",
-              "Protocol": "HTTPS",
-              "StatusCode": "HTTP_301",
-            },
-            "Type": "redirect",
-          },
-        ],
-        "LoadBalancerArn": {
-          "Ref": "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalb604D901B",
-        },
-        "Port": 80,
-        "Protocol": "HTTP",
-      },
-      "Type": "AWS::ElasticLoadBalancingV2::Listener",
-    },
-    "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbacm866FC292": {
-      "Metadata": {
-        "cdk_nag": {
-          "rules_to_suppress": [
-            {
-              "id": "AwsSolutions-VPC7",
-              "reason": "The VPC does not have an associated Flow Log.",
-            },
-            {
-              "id": "AwsSolutions-ECS4",
-              "reason": "The ECS Cluster has CloudWatch Container Insights disabled.",
-            },
-            {
-              "id": "AwsSolutions-IAM4",
-              "reason": "The IAM user, role, or group uses AWS managed policies.",
-            },
-            {
-              "id": "AwsSolutions-IAM5",
-              "reason": "The IAM entity contains wildcard permissions",
-            },
-            {
-              "id": "AwsSolutions-IAM6",
-              "reason": "The IAM entity has inline policies attached.",
-            },
-            {
-              "id": "AwsSolutions-EC23",
-              "reason": "Expose port 443 in ALB",
-            },
-            {
-              "id": "AwsSolutions-ELB2",
-              "reason": "The ELB does not have access logs enabled.",
-            },
-            {
-              "id": "AwsSolutions-AEC5",
-              "reason": "The ElastiCache cluster uses the default endpoint port.",
-            },
-            {
-              "id": "AwsSolutions-AEC6",
-              "reason": "The ElastiCache Redis cluster does not use Redis AUTH for user authentication.",
-            },
-            {
-              "id": "AwsSolutions-SMG4",
-              "reason": "The secret does not have automatic rotation scheduled.",
-            },
-            {
-              "id": "AwsSolutions-RDS4",
-              "reason": "The RDS DB instance does not have deletion protection enabled.",
-            },
-            {
-              "id": "AwsSolutions-RDS10",
-              "reason": "The RDS instance or Aurora DB cluster does not have deletion protection enabled.",
-            },
-            {
-              "id": "AwsSolutions-RDS11",
-              "reason": "The RDS instance or Aurora DB cluster uses the default endpoint port.",
-            },
-            {
-              "id": "AwsSolutions-RDS12",
-              "reason": "The RDS instance or Aurora DB cluster does not use SSL for data in transit.",
-            },
-            {
-              "id": "AwsSolutions-AEC4",
-              "reason": "The ElastiCache Redis cluster is not deployed in a Multi-AZ configuration.",
-            },
-            {
-              "id": "AwsSolutions-S1",
-              "reason": "The S3 Bucket has server access logs disabled.",
-            },
-            {
-              "id": "AwsSolutions-EC29",
-              "reason": "The EC2 instance is not part of an ASG and has Termination Protection disabled.",
-            },
-            {
-              "id": "AwsSolutions-EC28",
-              "reason": "The EC2 instance/AutoScaling launch configuration does not have detailed monitoring enabled.",
-            },
-            {
-              "id": "AwsSolutions-ECS2",
-              "reason": "The ECS Task Definition includes a container definition that directly specifies environment variables.",
-            },
-          ],
-        },
-      },
-      "Properties": {
-        "DomainName": "*.simflexcloud.com",
-        "DomainValidationOptions": [
-          {
-            "DomainName": "*.simflexcloud.com",
-            "HostedZoneId": "Z00277012KVECW7RHISD6",
-          },
-        ],
-        "Tags": [
-          {
-            "Key": "Name",
-            "Value": "test/CreateEcsClusterProvider/sin-sfc-d1-self-hosted-n8n-ecs-alb/acm",
-          },
-        ],
-        "ValidationMethod": "DNS",
-      },
-      "Type": "AWS::CertificateManager::Certificate",
-    },
-    "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbalbsg59FE2D28": {
-      "Metadata": {
-        "cdk_nag": {
-          "rules_to_suppress": [
-            {
-              "id": "AwsSolutions-VPC7",
-              "reason": "The VPC does not have an associated Flow Log.",
-            },
-            {
-              "id": "AwsSolutions-ECS4",
-              "reason": "The ECS Cluster has CloudWatch Container Insights disabled.",
-            },
-            {
-              "id": "AwsSolutions-IAM4",
-              "reason": "The IAM user, role, or group uses AWS managed policies.",
-            },
-            {
-              "id": "AwsSolutions-IAM5",
-              "reason": "The IAM entity contains wildcard permissions",
-            },
-            {
-              "id": "AwsSolutions-IAM6",
-              "reason": "The IAM entity has inline policies attached.",
-            },
-            {
-              "id": "AwsSolutions-EC23",
-              "reason": "Expose port 443 in ALB",
-            },
-            {
-              "id": "AwsSolutions-ELB2",
-              "reason": "The ELB does not have access logs enabled.",
-            },
-            {
-              "id": "AwsSolutions-AEC5",
-              "reason": "The ElastiCache cluster uses the default endpoint port.",
-            },
-            {
-              "id": "AwsSolutions-AEC6",
-              "reason": "The ElastiCache Redis cluster does not use Redis AUTH for user authentication.",
-            },
-            {
-              "id": "AwsSolutions-SMG4",
-              "reason": "The secret does not have automatic rotation scheduled.",
-            },
-            {
-              "id": "AwsSolutions-RDS4",
-              "reason": "The RDS DB instance does not have deletion protection enabled.",
-            },
-            {
-              "id": "AwsSolutions-RDS10",
-              "reason": "The RDS instance or Aurora DB cluster does not have deletion protection enabled.",
-            },
-            {
-              "id": "AwsSolutions-RDS11",
-              "reason": "The RDS instance or Aurora DB cluster uses the default endpoint port.",
-            },
-            {
-              "id": "AwsSolutions-RDS12",
-              "reason": "The RDS instance or Aurora DB cluster does not use SSL for data in transit.",
-            },
-            {
-              "id": "AwsSolutions-AEC4",
-              "reason": "The ElastiCache Redis cluster is not deployed in a Multi-AZ configuration.",
-            },
-            {
-              "id": "AwsSolutions-S1",
-              "reason": "The S3 Bucket has server access logs disabled.",
-            },
-            {
-              "id": "AwsSolutions-EC29",
-              "reason": "The EC2 instance is not part of an ASG and has Termination Protection disabled.",
-            },
-            {
-              "id": "AwsSolutions-EC28",
-              "reason": "The EC2 instance/AutoScaling launch configuration does not have detailed monitoring enabled.",
-            },
-            {
-              "id": "AwsSolutions-ECS2",
-              "reason": "The ECS Task Definition includes a container definition that directly specifies environment variables.",
-            },
-          ],
-        },
-      },
-      "Properties": {
-        "GroupDescription": "test/CreateEcsClusterProvider/sin-sfc-d1-self-hosted-n8n-ecs-alb/alb-sg",
-        "GroupName": "sin-sfc-d1-self-hosted-n8n-ecs-alb-alb",
-        "SecurityGroupEgress": [
-          {
-            "CidrIp": "0.0.0.0/0",
-            "Description": "Allow all outbound traffic by default",
-            "IpProtocol": "-1",
-          },
-        ],
-        "SecurityGroupIngress": [
-          {
-            "CidrIp": "0.0.0.0/0",
-            "Description": "Allow traffic from anywhere to ALB on port 443",
-            "FromPort": 443,
-            "IpProtocol": "tcp",
-            "ToPort": 443,
-          },
-          {
-            "CidrIp": "0.0.0.0/0",
-            "Description": "Allow from anyone on port 80",
-            "FromPort": 80,
-            "IpProtocol": "tcp",
-            "ToPort": 80,
-          },
-        ],
-        "VpcId": {
-          "Ref": "CoreVpcNetworksinsfcd1selfhostedn8ncorevpcB2022AA8",
-        },
-      },
-      "Type": "AWS::EC2::SecurityGroup",
-    },
-    "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbhttpsListener7CA50E53": {
+    "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nnlbhttpsListenerDC48E961": {
       "Metadata": {
         "cdk_nag": {
           "rules_to_suppress": [
@@ -3861,28 +3969,27 @@ exports[`Snapshot 1`] = `
         "Certificates": [
           {
             "CertificateArn": {
-              "Ref": "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbacm866FC292",
+              "Ref": "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbcertificateA71AC4E7",
             },
           },
         ],
         "DefaultActions": [
           {
             "TargetGroupArn": {
-              "Ref": "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbhttpsListenersinsfcd1selfhostedn8necstargetn8nmainservice5678Group655DD8AF",
+              "Ref": "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nnlbhttpsListenersinsfcd1selfhostedn8necstargetn8nmainservice5678GroupAA6BBE98",
             },
             "Type": "forward",
           },
         ],
         "LoadBalancerArn": {
-          "Ref": "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalb604D901B",
+          "Ref": "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nnlb5047CD10",
         },
         "Port": 443,
-        "Protocol": "HTTPS",
-        "SslPolicy": "ELBSecurityPolicy-2016-08",
+        "Protocol": "TLS",
       },
       "Type": "AWS::ElasticLoadBalancingV2::Listener",
     },
-    "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbhttpsListenersinsfcd1selfhostedn8necstargetn8nmainservice5678Group655DD8AF": {
+    "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nnlbhttpsListenersinsfcd1selfhostedn8necstargetn8nmainservice5678GroupAA6BBE98": {
       "Metadata": {
         "cdk_nag": {
           "rules_to_suppress": [
@@ -3969,21 +4076,14 @@ exports[`Snapshot 1`] = `
         "HealthCheckIntervalSeconds": 10,
         "HealthCheckPath": "/healthz",
         "HealthCheckProtocol": "HTTP",
-        "HealthCheckTimeoutSeconds": 5,
+        "HealthCheckTimeoutSeconds": 10,
         "HealthyThresholdCount": 2,
-        "Matcher": {
-          "HttpCode": "200",
-        },
         "Port": 5678,
-        "Protocol": "HTTP",
+        "Protocol": "TCP",
         "TargetGroupAttributes": [
           {
             "Key": "deregistration_delay.timeout_seconds",
             "Value": "30",
-          },
-          {
-            "Key": "stickiness.enabled",
-            "Value": "false",
           },
         ],
         "TargetType": "ip",
@@ -3993,105 +4093,6 @@ exports[`Snapshot 1`] = `
         },
       },
       "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
-    },
-    "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbsinsfcd1selfhostedn8ncname77B73882": {
-      "Metadata": {
-        "cdk_nag": {
-          "rules_to_suppress": [
-            {
-              "id": "AwsSolutions-VPC7",
-              "reason": "The VPC does not have an associated Flow Log.",
-            },
-            {
-              "id": "AwsSolutions-ECS4",
-              "reason": "The ECS Cluster has CloudWatch Container Insights disabled.",
-            },
-            {
-              "id": "AwsSolutions-IAM4",
-              "reason": "The IAM user, role, or group uses AWS managed policies.",
-            },
-            {
-              "id": "AwsSolutions-IAM5",
-              "reason": "The IAM entity contains wildcard permissions",
-            },
-            {
-              "id": "AwsSolutions-IAM6",
-              "reason": "The IAM entity has inline policies attached.",
-            },
-            {
-              "id": "AwsSolutions-EC23",
-              "reason": "Expose port 443 in ALB",
-            },
-            {
-              "id": "AwsSolutions-ELB2",
-              "reason": "The ELB does not have access logs enabled.",
-            },
-            {
-              "id": "AwsSolutions-AEC5",
-              "reason": "The ElastiCache cluster uses the default endpoint port.",
-            },
-            {
-              "id": "AwsSolutions-AEC6",
-              "reason": "The ElastiCache Redis cluster does not use Redis AUTH for user authentication.",
-            },
-            {
-              "id": "AwsSolutions-SMG4",
-              "reason": "The secret does not have automatic rotation scheduled.",
-            },
-            {
-              "id": "AwsSolutions-RDS4",
-              "reason": "The RDS DB instance does not have deletion protection enabled.",
-            },
-            {
-              "id": "AwsSolutions-RDS10",
-              "reason": "The RDS instance or Aurora DB cluster does not have deletion protection enabled.",
-            },
-            {
-              "id": "AwsSolutions-RDS11",
-              "reason": "The RDS instance or Aurora DB cluster uses the default endpoint port.",
-            },
-            {
-              "id": "AwsSolutions-RDS12",
-              "reason": "The RDS instance or Aurora DB cluster does not use SSL for data in transit.",
-            },
-            {
-              "id": "AwsSolutions-AEC4",
-              "reason": "The ElastiCache Redis cluster is not deployed in a Multi-AZ configuration.",
-            },
-            {
-              "id": "AwsSolutions-S1",
-              "reason": "The S3 Bucket has server access logs disabled.",
-            },
-            {
-              "id": "AwsSolutions-EC29",
-              "reason": "The EC2 instance is not part of an ASG and has Termination Protection disabled.",
-            },
-            {
-              "id": "AwsSolutions-EC28",
-              "reason": "The EC2 instance/AutoScaling launch configuration does not have detailed monitoring enabled.",
-            },
-            {
-              "id": "AwsSolutions-ECS2",
-              "reason": "The ECS Task Definition includes a container definition that directly specifies environment variables.",
-            },
-          ],
-        },
-      },
-      "Properties": {
-        "HostedZoneId": "Z00277012KVECW7RHISD6",
-        "Name": "n8n.simflexcloud.com.",
-        "ResourceRecords": [
-          {
-            "Fn::GetAtt": [
-              "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalb604D901B",
-              "DNSName",
-            ],
-          },
-        ],
-        "TTL": "1800",
-        "Type": "CNAME",
-      },
-      "Type": "AWS::Route53::RecordSet",
     },
     "CreateEcsClusterProvidersinsfcd1selfhostedn8necssgA493F773": {
       "Metadata": {
@@ -4184,109 +4185,6 @@ exports[`Snapshot 1`] = `
         },
       },
       "Type": "AWS::EC2::SecurityGroup",
-    },
-    "CreateEcsClusterProvidersinsfcd1selfhostedn8necssgfromtestCreateEcsClusterProvidersinsfcd1selfhostedn8necsalbalbsgE8FB96055678273028C9": {
-      "Metadata": {
-        "cdk_nag": {
-          "rules_to_suppress": [
-            {
-              "id": "AwsSolutions-VPC7",
-              "reason": "The VPC does not have an associated Flow Log.",
-            },
-            {
-              "id": "AwsSolutions-ECS4",
-              "reason": "The ECS Cluster has CloudWatch Container Insights disabled.",
-            },
-            {
-              "id": "AwsSolutions-IAM4",
-              "reason": "The IAM user, role, or group uses AWS managed policies.",
-            },
-            {
-              "id": "AwsSolutions-IAM5",
-              "reason": "The IAM entity contains wildcard permissions",
-            },
-            {
-              "id": "AwsSolutions-IAM6",
-              "reason": "The IAM entity has inline policies attached.",
-            },
-            {
-              "id": "AwsSolutions-EC23",
-              "reason": "Expose port 443 in ALB",
-            },
-            {
-              "id": "AwsSolutions-ELB2",
-              "reason": "The ELB does not have access logs enabled.",
-            },
-            {
-              "id": "AwsSolutions-AEC5",
-              "reason": "The ElastiCache cluster uses the default endpoint port.",
-            },
-            {
-              "id": "AwsSolutions-AEC6",
-              "reason": "The ElastiCache Redis cluster does not use Redis AUTH for user authentication.",
-            },
-            {
-              "id": "AwsSolutions-SMG4",
-              "reason": "The secret does not have automatic rotation scheduled.",
-            },
-            {
-              "id": "AwsSolutions-RDS4",
-              "reason": "The RDS DB instance does not have deletion protection enabled.",
-            },
-            {
-              "id": "AwsSolutions-RDS10",
-              "reason": "The RDS instance or Aurora DB cluster does not have deletion protection enabled.",
-            },
-            {
-              "id": "AwsSolutions-RDS11",
-              "reason": "The RDS instance or Aurora DB cluster uses the default endpoint port.",
-            },
-            {
-              "id": "AwsSolutions-RDS12",
-              "reason": "The RDS instance or Aurora DB cluster does not use SSL for data in transit.",
-            },
-            {
-              "id": "AwsSolutions-AEC4",
-              "reason": "The ElastiCache Redis cluster is not deployed in a Multi-AZ configuration.",
-            },
-            {
-              "id": "AwsSolutions-S1",
-              "reason": "The S3 Bucket has server access logs disabled.",
-            },
-            {
-              "id": "AwsSolutions-EC29",
-              "reason": "The EC2 instance is not part of an ASG and has Termination Protection disabled.",
-            },
-            {
-              "id": "AwsSolutions-EC28",
-              "reason": "The EC2 instance/AutoScaling launch configuration does not have detailed monitoring enabled.",
-            },
-            {
-              "id": "AwsSolutions-ECS2",
-              "reason": "The ECS Task Definition includes a container definition that directly specifies environment variables.",
-            },
-          ],
-        },
-      },
-      "Properties": {
-        "Description": "Load balancer to target",
-        "FromPort": 5678,
-        "GroupId": {
-          "Fn::GetAtt": [
-            "CreateEcsClusterProvidersinsfcd1selfhostedn8necssgA493F773",
-            "GroupId",
-          ],
-        },
-        "IpProtocol": "tcp",
-        "SourceSecurityGroupId": {
-          "Fn::GetAtt": [
-            "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbalbsg59FE2D28",
-            "GroupId",
-          ],
-        },
-        "ToPort": 5678,
-      },
-      "Type": "AWS::EC2::SecurityGroupIngress",
     },
     "CreateEcsClusterProvidersinsfcd1selfhostedn8necssgfromtestCreateEcsClusterProvidersinsfcd1selfhostedn8necssg264F9B03ALLPORTS3CC1DDF4": {
       "Metadata": {
@@ -4587,8 +4485,8 @@ exports[`Snapshot 1`] = `
     },
     "CreateEcsClusterProvidersinsfcd1selfhostedn8nn8nmainservicefargateservicesinsfcd1selfhostedn8nn8nmainservicefargateserviceserviceService5DA2CC56": {
       "DependsOn": [
-        "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbhttpsListener7CA50E53",
-        "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbhttpsListenersinsfcd1selfhostedn8necstargetn8nmainservice5678Group655DD8AF",
+        "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nnlbhttpsListenerDC48E961",
+        "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nnlbhttpsListenersinsfcd1selfhostedn8necstargetn8nmainservice5678GroupAA6BBE98",
         "CreateEcsClusterProvidersinsfcd1selfhostedn8nn8nmainservicefargateservicesinsfcd1selfhostedn8nn8nmainservicefargateservicetaskroleDefaultPolicyD813AA3D",
         "CreateEcsClusterProvidersinsfcd1selfhostedn8nn8nmainservicefargateservicesinsfcd1selfhostedn8nn8nmainservicefargateservicetaskrole5C8704E7",
       ],
@@ -4702,7 +4600,7 @@ exports[`Snapshot 1`] = `
             "ContainerName": "n8n-main-service",
             "ContainerPort": 5678,
             "TargetGroupArn": {
-              "Ref": "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbhttpsListenersinsfcd1selfhostedn8necstargetn8nmainservice5678Group655DD8AF",
+              "Ref": "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8nnlbhttpsListenersinsfcd1selfhostedn8necstargetn8nmainservice5678GroupAA6BBE98",
             },
           },
         ],
@@ -5690,7 +5588,7 @@ exports[`Snapshot 1`] = `
       },
       "Type": "AWS::EC2::SecurityGroup",
     },
-    "CreateEcsClusterProvidersinsfcd1selfhostedn8nn8nmainservicesgfromtestCreateEcsClusterProvidersinsfcd1selfhostedn8necsalbalbsgE8FB960556782E9163A2": {
+    "CreateEcsClusterProvidersinsfcd1selfhostedn8nn8nmainservicesgfromtestCreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8ninternalnlbsgECE160CD567855385867": {
       "Metadata": {
         "cdk_nag": {
           "rules_to_suppress": [
@@ -5774,7 +5672,7 @@ exports[`Snapshot 1`] = `
         },
       },
       "Properties": {
-        "Description": "Load balancer to target",
+        "Description": "Allow traffic from NLB to n8n-main-service on port 5678",
         "FromPort": 5678,
         "GroupId": {
           "Fn::GetAtt": [
@@ -5785,7 +5683,7 @@ exports[`Snapshot 1`] = `
         "IpProtocol": "tcp",
         "SourceSecurityGroupId": {
           "Fn::GetAtt": [
-            "CreateEcsClusterProvidersinsfcd1selfhostedn8necsalbalbsg59FE2D28",
+            "CreateEcsClusterProvidersinsfcd1selfhostedn8necspublicnlbsinsfcd1selfhostedn8ninternalnlbsg2647AB63",
             "GroupId",
           ],
         },

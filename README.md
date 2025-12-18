@@ -1,4 +1,11 @@
-# Self-Hosted N8N on AWS ECS with AWS CDK Typescript
+<p align="center">
+  <a href="https://dev.to/vumdao">
+    <img alt="Self-Hosted N8N on AWS ECS with AWS CDK Typescript" src="docs/images/cover.png" width="200" />
+  </a>
+</p>
+<h1 align="center">
+  <div><b>Self-Hosted N8N on AWS ECS with AWS CDK Typescript</b></div>
+</h1>
 
 ## 📋 Abstract
 

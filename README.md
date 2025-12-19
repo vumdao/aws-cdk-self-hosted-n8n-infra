@@ -61,7 +61,7 @@ Before deploying, ensure you have:
 1. **Clone the repository:**
 
 ```bash
-git clone <repository-url>
+git clone git@github.com:vumdao/aws-cdk-self-hosted-n8n-infra.git
 cd aws-cdk-self-hosted-n8n-infra
 ```
 

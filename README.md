@@ -13,8 +13,6 @@ This repository provides Infrastructure as Code (IaC) solution for deploying a s
 
 ## 📑 Table of Contents
 
-- [📋 Abstract](#-abstract)
-- [📑 Table of Contents](#-table-of-contents)
 - [🏗️ Architecture Overview](#️-architecture-overview)
 - [🔍 Deep-Dive the Solution](#-deep-dive-the-solution)
 - [🚀 Deploy CDK Stack and Test](#-deploy-cdk-stack-and-test)
